@@ -70,7 +70,6 @@ function teamWithFlag(teamName) {
 
 
 async function fetchFixtures(endpoint = "/world-cup/fixtures") {
-  console.log(`${process.env.WORLD_CUP_API_URL}${endpoint}`);
   const response = await axios.get(`${process.env.WORLD_CUP_API_URL}${endpoint}`, {
     headers: {
       Authorization: `Bearer ${process.env.WORLD_CUP_API_TOKEN}`,
@@ -92,9 +91,9 @@ function getStatus(m) {
   return "⚫ FINISHED";
 }
 
-client.once("ready", () => {
-  console.log(`Logged in as ${client.user.tag}`);
-});
+// client.once("ready", () => {
+//   console.log(`Logged in as ${client.user.tag}`);
+// });
 
 client.on("interactionCreate", async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
@@ -152,7 +151,6 @@ client.on("interactionCreate", async (interaction) => {
       return interaction.editReply({ embeds: [embed] });
     }
   } catch (error) {
-    console.error(error.response?.data || error.message);
 
     if (interaction.deferred || interaction.replied) {
       return interaction.editReply("❌ Failed to load match data from API.");
